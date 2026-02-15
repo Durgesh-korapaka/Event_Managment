@@ -1,0 +1,276 @@
+/* Dashboard Page CSS */
+
+.page-container.dashboard-container {
+  animation: slideUp 0.6s ease-out;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-header h2 {
+  margin-bottom: 0.5rem;
+  font-size: 2.5em;
+}
+
+.dashboard-header p {
+  font-size: 1.1em;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.dashboard-section {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 2rem;
+  animation: slideUp 0.6s ease-out;
+  animation-fill-mode: both;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+}
+
+.dashboard-section:nth-child(2) { animation-delay: 0.1s; }
+.dashboard-section:nth-child(3) { animation-delay: 0.2s; }
+
+.dashboard-section h3 {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 1.5rem;
+  margin: 0;
+  font-size: 1.4em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.dashboard-section h3::before {
+  content: '';
+  width: 4px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+.registrations-list {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.registration-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-left: 5px solid #667eea;
+  border-radius: 12px;
+  padding: 1.8rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideUp 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+.registration-card:nth-child(1) { animation-delay: 0.05s; }
+.registration-card:nth-child(2) { animation-delay: 0.1s; }
+.registration-card:nth-child(3) { animation-delay: 0.15s; }
+.registration-card:nth-child(4) { animation-delay: 0.2s; }
+.registration-card:nth-child(5) { animation-delay: 0.25s; }
+
+.registration-card:hover {
+  transform: translateY(-6px) translateX(8px);
+  box-shadow: 0 12px 40px rgba(102, 126, 234, 0.2);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
+}
+
+.registration-card.upcoming-card {
+  border-left-color: #667eea;
+}
+
+.registration-card.upcoming-card:hover {
+  border-left-color: #667eea;
+  box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+}
+
+.registration-card.past-card {
+  border-left-color: #f093fb;
+  opacity: 0.85;
+}
+
+.registration-card.past-card:hover {
+  border-left-color: #f093fb;
+  opacity: 1;
+  box-shadow: 0 12px 40px rgba(240, 147, 251, 0.25);
+}
+
+.registration-card h4 {
+  margin: 0 0 1rem 0;
+  color: #f093fb;
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.registration-card p {
+  margin: 0.6rem 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.registration-card p strong {
+  color: #667eea;
+  font-weight: 700;
+  min-width: 80px;
+}
+
+.registration-card p:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* No items message */
+.no-items-message {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  font-size: 1.05em;
+  line-height: 1.6;
+}
+
+.no-items-message a {
+  color: #f093fb;
+  text-decoration: none;
+  font-weight: 600;
+  font-style: normal;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.no-items-message a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.3s ease;
+}
+
+.no-items-message a:hover {
+  color: #667eea;
+}
+
+.no-items-message a:hover::after {
+  width: 100%;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: #667eea;
+  border-right-color: #f093fb;
+  animation: spin 1s linear infinite;
+  margin: 2rem 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Event details styling within registrations */
+@media (max-width: 768px) {
+  .dashboard-header h2 {
+    font-size: 2em;
+  }
+
+  .dashboard-section h3 {
+    padding: 1.2rem;
+    font-size: 1.2em;
+  }
+
+  .registrations-list {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .registration-card {
+    padding: 1.3rem;
+  }
+
+  .registration-card h4 {
+    font-size: 1.15em;
+  }
+
+  .registration-card p {
+    font-size: 0.95em;
+  }
+
+  .registration-card:hover {
+    transform: translateY(-4px) translateX(5px);
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header h2 {
+    font-size: 1.6em;
+  }
+
+  .dashboard-section h3 {
+    padding: 1rem;
+    font-size: 1.1em;
+  }
+
+  .registrations-list {
+    padding: 0.8rem;
+  }
+
+  .registration-card {
+    padding: 1rem;
+  }
+
+  .registration-card h4 {
+    font-size: 1em;
+  }
+
+  .registration-card p {
+    font-size: 0.9em;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .registration-card p strong {
+    min-width: unset;
+  }
+
+  .registration-card:hover {
+    transform: translateY(-3px) translateX(3px);
+  }
+
+  .no-items-message {
+    padding: 1.5rem;
+    font-size: 0.95em;
+  }
+}
